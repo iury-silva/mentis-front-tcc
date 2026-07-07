@@ -13,7 +13,6 @@ import { BottomNavigation } from "@/components/Navigation/BottomNavigation";
 import { useAuth } from "@/auth/useAuth";
 import { useIsMobile } from "@/hooks/useMobile";
 import { Link } from "react-router-dom";
-import { ThemeToggle } from "@/components/ui/theme-toggle";
 
 export const AppLayout: React.FC = () => {
   const { user, logout } = useAuth();
@@ -31,7 +30,6 @@ export const AppLayout: React.FC = () => {
               <AppBreadcrumb />
             </div>
             <SearchCommand />
-            <ThemeToggle />
             {user && <HeaderUser user={user} onLogout={logout} />}
           </div>
         </header>
@@ -58,7 +56,6 @@ export const AppLayout: React.FC = () => {
               <AppBreadcrumb />
             </div>
             <SearchCommand />
-            <ThemeToggle />
             {user && <HeaderUser user={user} onLogout={logout} />}
           </div>
         </header>
