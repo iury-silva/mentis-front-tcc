@@ -38,9 +38,9 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { ArrowDesign, ArtDesign } from "../../assets/svgs";
 import { Checkbox } from "@/components/ui/checkbox";
 import { TermsModal } from "@/components/Terms/TermsModal";
+import { AuthShell, AuthCard } from "@/components/Auth/AuthShell";
 
 const completeProfileSchema = z.object({
   state: z.string().nonempty("Estado é obrigatório"),
@@ -186,30 +186,17 @@ export default function CompleteProfile() {
   }
 
   return (
-    <>
-      <div className="min-h-screen flex flex-col justify-center items-center">
-        <div className="w-full max-w-md p-6 relative">
-          <ArrowDesign
-            width={60}
-            className="absolute -top-12 -right-12 hidden md:block"
-          />
-          <ArtDesign
-            width={99}
-            height={66}
-            className="absolute -bottom-4 -left-18 hidden md:block"
-          />
-          <div className="text-xl text-start mb-6 flex flex-col items-center">
-            <img
-              src="/images/logo-mentisV2.png"
-              alt="logoMentis"
-              className="mb-6 h-12"
-            />
-            <span>Hey, {user?.name.split(" ")[0]}! Estamos quase lá</span>
-            <span className="text-sm text-muted-foreground text-center">
-              Complete seu perfil para continuar
-            </span>
-          </div>
-          <div>
+    <AuthShell>
+      <div className="w-full max-w-md text-center">
+        <h1 className="text-xl font-semibold text-white">
+          Hey, {user?.name.split(" ")[0]}! Estamos quase lá
+        </h1>
+        <p className="mt-1 text-sm text-muted-foreground">
+          Complete seu perfil para continuar
+        </p>
+      </div>
+      <AuthCard className="max-w-md">
+        <div>
             <Form {...form}>
               <form
                 onSubmit={form.handleSubmit(onSubmit)}
@@ -435,9 +422,8 @@ export default function CompleteProfile() {
               <ArrowLeft className="mr-2" />
               Cancelar e Voltar ao Login
             </Button>
-          </div>
         </div>
-      </div>
-    </>
+      </AuthCard>
+    </AuthShell>
   );
 }

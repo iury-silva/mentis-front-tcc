@@ -85,15 +85,19 @@ export function LoginForm({
         {...props}
         onSubmit={form.handleSubmit(onSubmit)}
       >
-        <div className="grid gap-6">
+        <div className="grid gap-5">
           <FormField
             control={form.control}
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel className="text-slate-200">Email</FormLabel>
                 <FormControl>
-                  <Input placeholder="m@example.com" {...field} />
+                  <Input
+                    placeholder="m@example.com"
+                    className="h-11 border-white/10 bg-[#0d1030]/60 text-white placeholder:text-slate-500 focus-visible:border-[#6c5ce7] focus-visible:ring-[#6c5ce7]/30"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -106,16 +110,21 @@ export function LoginForm({
             render={({ field }) => (
               <FormItem>
                 <div className="flex items-center justify-between">
-                  <FormLabel>Senha</FormLabel>
+                  <FormLabel className="text-slate-200">Senha</FormLabel>
                   <a
                     href="/forgot-password"
-                    className="text-xs text-muted-foreground hover:text-primary transition-colors underline underline-offset-4"
+                    className="text-xs text-[#9d93f5] hover:text-[#b7aef8] transition-colors underline underline-offset-4"
                   >
                     Esqueceu sua senha?
                   </a>
                 </div>
                 <FormControl>
-                  <Input type="password" showPasswordToggle={true} {...field} />
+                  <Input
+                    type="password"
+                    showPasswordToggle={true}
+                    className="h-11 border-white/10 bg-[#0d1030]/60 text-white placeholder:text-slate-500 focus-visible:border-[#6c5ce7] focus-visible:ring-[#6c5ce7]/30"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -125,15 +134,15 @@ export function LoginForm({
           {/* Botão login normal */}
           <Button
             type="submit"
-            className="w-full"
+            className="h-11 w-full bg-[#ebe84c] text-[#0a0e42] font-semibold shadow-[0_8px_24px_-8px_rgba(235,232,76,0.5)] hover:bg-[#e2df3c]"
             disabled={mutation.isPending}
           >
             {mutation.isPending ? "Entrando..." : "Login"}
           </Button>
 
           {/* Divisor */}
-          <div className="after:border-border relative text-center text-sm">
-            <span className="text-muted-foreground relative z-10 px-2">
+          <div className="relative text-center text-sm">
+            <span className="relative z-10 px-2 text-slate-400">
               Ou continue com
             </span>
           </div>
@@ -142,7 +151,7 @@ export function LoginForm({
           <Button
             type="button"
             variant="outline"
-            className="w-full flex items-center gap-2"
+            className="h-11 w-full flex items-center gap-2 border-white/10 bg-[#0d1030]/60 text-white hover:bg-[#0d1030] hover:text-white"
             onClick={handleGoogleLogin}
           >
             <img
@@ -156,14 +165,17 @@ export function LoginForm({
 
         {/* Link para cadastro */}
         <div
-          className="text-center text-sm"
+          className="text-center text-sm text-slate-300"
           onClick={(e) => {
             e.preventDefault();
             navigate("/register");
           }}
         >
           Não tem uma conta?{" "}
-          <a href="#" className="underline underline-offset-4">
+          <a
+            href="#"
+            className="text-[#9d93f5] hover:text-[#b7aef8] underline underline-offset-4"
+          >
             Cadastre-se
           </a>
         </div>
