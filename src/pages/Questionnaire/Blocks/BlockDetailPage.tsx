@@ -157,7 +157,8 @@ export default function BlockDetailPage() {
   });
 
   const query = useQuery<QuestionsResponse>({
-    queryKey: ["block", blockId],
+    // Inclui o usuário: a API devolve só as perguntas que ele ainda não respondeu
+    queryKey: ["block", blockId, user?.id],
     queryFn: async () => {
       const res = await api.get(`/questionnaire/blocks/${blockId}`);
       return res ?? [];
