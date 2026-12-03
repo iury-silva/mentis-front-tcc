@@ -122,14 +122,12 @@ export default function QuestionnairePage() {
   useEffect(() => {
     if (data) {
       const mappedBlocks = data.flatMap((questionnaires) => {
-        return questionnaires.blocks.map((block) => {
+        // Blocos já vêm ordenados (só os ativos). O primeiro nunca fica
+        // bloqueado; os demais exigem que o bloco anterior esteja concluído.
+        return questionnaires.blocks.map((block, index, blocks) => {
           return {
             ...block,
-            locked:
-              block.order !== 1 &&
-              !questionnaires.blocks.some(
-                (b) => b.order === block.order - 1 && b.isCompleted
-              ),
+            locked: index > 0 && !blocks[index - 1].isCompleted,
           };
         });
       });
@@ -242,7 +240,8 @@ export default function QuestionnairePage() {
                         )}
                       </span>
                       <span className="flex items-center gap-1">
-                        📊 {questionnaire.blocks.length} blocos
+                        📊 {questionnaire.blocks.length}{" "}
+                        {questionnaire.blocks.length === 1 ? "bloco" : "blocos"}
                       </span>
                     </div>
                   </div>
